@@ -163,12 +163,12 @@
     <div class="buckets">
       <div class="bucket Sc" id="bkSc">
         <h2><span>S<sup>c</sup></span><small id="b_scSize"></small></h2>
-        <svg id="b_Sc" viewBox="0 0 400 300" role="img" aria-label="states in S complement"></svg>
+        <svg id="b_Sc" viewBox="0 0 400 400" role="img" aria-label="states in S complement"></svg>
         <div class="tally"><div id="b_scCounts"></div><div class="mean" id="b_scMean"></div></div>
       </div>
       <div class="bucket S" id="bkS">
         <h2><span>S</span><small id="b_sSize"></small></h2>
-        <svg id="b_S" viewBox="0 0 400 300" role="img" aria-label="states in S"></svg>
+        <svg id="b_S" viewBox="0 0 400 400" role="img" aria-label="states in S"></svg>
         <div class="tally"><div id="b_sCounts"></div><div class="mean" id="b_sMean"></div></div>
       </div>
     </div>
@@ -196,7 +196,7 @@
   <!-- ===================== the detailed view ===================== -->
   <div id="detail" hidden>
     <div>
-      <p class="lead">Two independent dials: <b style="color:var(--policy)">p<sub>*</sub></b> belongs to the policy, <b style="color:var(--split)">p</b> belongs to the split. A population of 100 states ordered along <i>X</i><sub>j</sub>; the policy sets the top 100&#183;p<sub>*</sub> of them to <i>h</i><sub>+</sub> (ones) and the rest to <i>h</i><sub>&#8722;</sub> (zeros); the split takes the top 100&#183;p as its cell <i>S</i>.</p>
+      <p class="lead">Two independent dials: <b style="color:var(--policy)">p<sub>*</sub></b> belongs to the policy, <b style="color:var(--split)">p</b> belongs to the split. A population of 100 states ordered along <i>X</i><sub>j</sub>; the policy sets the top 100&#183;p<sub>*</sub> of them to <i>h</i><sub>+</sub> (ones) and the rest to <i>h</i><sub>&#8722;</sub> (zeros); the split takes the top 100&#183;p as its cell <i>S</i>. This is one case of Lemma 1: a two-level policy and a candidate split, both thresholds on the same ordered coordinate. The identity itself assumes neither a threshold policy nor a unique best split; here the best split is the one that matches the policy.</p>
       <div class="model">Y = h<sub>&#8722;</sub> + (h<sub>+</sub> &#8722; h<sub>&#8722;</sub>)&#183;1{X<sub>j</sub> &gt; &#952;<sub>*</sub>},&nbsp; p<sub>*</sub> = Pr(X<sub>j</sub> &gt; &#952;<sub>*</sub>);&nbsp; S = {X<sub>j</sub> &gt; &#952;},&nbsp; p = Pr(S).&nbsp; Values shown with h<sub>+</sub> = 1, h<sub>&#8722;</sub> = 0.</div>
     </div>
 
@@ -235,12 +235,12 @@
         </div>
         <div class="chart">
           <svg id="d_c2" viewBox="0 0 480 300" role="img" aria-label="gain over h plus minus h minus squared, against p"></svg>
-          <div class="leg"><span class="a"><i></i>p(1&#8722;p)[&#947;(p)/(h<sub>+</sub>&#8722;h<sub>&#8722;</sub>)]<sup>2</sup></span><span class="b"><i></i>fixed &#947;: p(1&#8722;p)</span><span class="c"><i></i>p (split)</span></div>
+          <div class="leg"><span class="a"><i></i>p(1&#8722;p)[&#947;(p)/(h<sub>+</sub>&#8722;h<sub>&#8722;</sub>)]<sup>2</sup></span><span class="b"><i></i>full separation, &#947; = h<sub>+</sub>&#8722;h<sub>&#8722;</sub>: p(1&#8722;p)</span><span class="c"><i></i>p (split)</span></div>
         </div>
       </div>
     </section>
 
-    <p class="closed">Closed forms: for p &#8804; p<sub>*</sub>, &#947;(p)/(h<sub>+</sub>&#8722;h<sub>&#8722;</sub>) = (1&#8722;p<sub>*</sub>)/(1&#8722;p); for p &#8805; p<sub>*</sub>, it is p<sub>*</sub>/p. The gain peaks only at p = p<sub>*</sub>, where it equals p<sub>*</sub>(1&#8722;p<sub>*</sub>) = Var(Y)/(h<sub>+</sub>&#8722;h<sub>&#8722;</sub>)<sup>2</sup> and touches the fixed-&#947; curve p(1&#8722;p). With 100 states every count is exact, so the dials step by 0.01.</p>
+    <p class="closed">Closed forms: for p &#8804; p<sub>*</sub>, &#947;(p)/(h<sub>+</sub>&#8722;h<sub>&#8722;</sub>) = (1&#8722;p<sub>*</sub>)/(1&#8722;p); for p &#8805; p<sub>*</sub>, it is p<sub>*</sub>/p. The gain peaks only at p = p<sub>*</sub>, where it equals p<sub>*</sub>(1&#8722;p<sub>*</sub>) = Var(Y)/(h<sub>+</sub>&#8722;h<sub>&#8722;</sub>)<sup>2</sup> and touches the curve p(1&#8722;p), the gain at full separation &#947; = h<sub>+</sub>&#8722;h<sub>&#8722;</sub>, which is reached only when the split matches the policy. With 100 states every count is exact, so the dials step by 0.01.</p>
 
     <div class="switch"><a href="#" id="toSimple" class="btnlike">&#8592; Back to the simple view</a> &nbsp; <a href="#" class="btnlike toVideo">Watch the video again</a></div>
   </div>
@@ -258,7 +258,7 @@
 
   // ---------- simple view: a bucket filled from the bottom, ones first ----------
   function drawBucket(svg, ones, zeros) {
-    var cols = 10, W = 400, H = 300, pad = 18, cell = (W - 2 * pad) / cols, r = cell * 0.36;
+    var cols = 10, W = 400, H = 400, pad = 18, cell = (W - 2 * pad) / cols, r = cell * 0.36;
     var s = '<rect x="6" y="6" width="' + (W - 12) + '" height="' + (H - 12) + '" rx="18" fill="var(--paper-2)"/>';
     var total = ones + zeros;
     for (var i = 0; i < total; i++) {
